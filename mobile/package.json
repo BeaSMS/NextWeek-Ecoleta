@@ -28,7 +28,6 @@
     "react-native": "0.88.2",
     "react-native-gesture-handler": "~3.3.0",
     "react-native-maps": "1.29.11",
-    "react-native-picker-select": "^9.3.1",
     "react-native-reanimated": "4.7.1",
     "react-native-safe-area-context": "~5.11.1",
     "react-native-screens": "~4.31.0",
@@ -51,7 +50,8 @@
   },
   "resolutions": {
     "css-select": "7.0.0",
-    "css-what": "8.1.0"
+    "css-what": "8.1.0",
+    "minimatch": "11.0.13"
   },
   "private": true
 }
