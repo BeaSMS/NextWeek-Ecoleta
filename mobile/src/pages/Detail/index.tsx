@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {View, StyleSheet, TouchableOpacity, Image, Text, SafeAreaView, Linking} from 'react-native';
-import { useNavigation, useRoute } from '@react-navigation/native';
-import Constants from 'expo-constants';
+import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
+import type {StackNavigationProp} from '@react-navigation/stack';
 import {Feather as Icon, FontAwesome} from '@expo/vector-icons';
 import {RectButton} from 'react-native-gesture-handler';
 import api from '../../services/api';
@@ -10,6 +10,11 @@ import * as MailComposer from 'expo-mail-composer';
 interface Params {
     point_id: number;
 }
+type RootStackParamList = {
+    Home: undefined;
+    Points: {selectedUf: string; selectedCity: string};
+    Detail: Params;
+};
 interface Data {
     point: {
         image: string;
@@ -28,9 +33,9 @@ interface Data {
 
 const Detail = () => {
     const [data, setData] = useState<Data>({} as Data);
-    const navigation = useNavigation();
-    const route = useRoute();
-    const routeParams = route.params as Params;
+    const navigation = useNavigation<StackNavigationProp<RootStackParamList, 'Detail'>>();
+    const route = useRoute<RouteProp<RootStackParamList, 'Detail'>>();
+    const routeParams = route.params;
 
     function handleNavigateBack(){
         navigation.goBack();
@@ -102,7 +107,7 @@ const styles = StyleSheet.create({
     container: {
       flex: 1,
       padding: 32,
-      paddingTop: 20 + Constants.statusBarHeight,
+      paddingTop: 20,
       
     },
   

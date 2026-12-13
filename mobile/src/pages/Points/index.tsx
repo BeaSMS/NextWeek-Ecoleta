@@ -1,8 +1,8 @@
 import React, {useState, useEffect} from 'react';
-import Constants from 'expo-constants';
 import {Feather as Icon} from '@expo/vector-icons';
 import {View, StyleSheet, TouchableOpacity, Text, ScrollView, Image, Alert} from 'react-native';
-import { useNavigation, useRoute } from '@react-navigation/native';
+import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
+import type {StackNavigationProp} from '@react-navigation/stack';
 import MapView, {Marker} from 'react-native-maps';
 import {SvgUri} from 'react-native-svg';
 import api from '../../services/api';
@@ -28,18 +28,24 @@ interface Params {
     selectedCity: string;
 }
 
+type RootStackParamList = {
+    Home: undefined;
+    Points: Params;
+    Detail: {point_id: number};
+};
+
 const Points = () => {
     const [items, setitems] = useState<Item[]>([]);
     const [selectedItems, setSelectedItems] = useState<number[]>([]);
     const [points, setPoints] = useState<Points[]>([]);
     const [initialPosition, setInitialPosition] = useState<[number,number]>([0,0]);
-    const navigation = useNavigation();
-    const route = useRoute();
-    const routeParams = route.params as Params;
+    const navigation = useNavigation<StackNavigationProp<RootStackParamList, 'Points'>>();
+    const route = useRoute<RouteProp<RootStackParamList, 'Points'>>();
+    const routeParams = route.params;
 
     useEffect(() => {
         async function loadPosition(){
-            const {status} = await Location.requestPermissionsAsync();
+            const {status} = await Location.requestForegroundPermissionsAsync();
 
             if (status !== 'granted'){
                 Alert.alert('Ooops... precisamos da sua permissão para acessar sua localização.');
@@ -166,7 +172,7 @@ const styles = StyleSheet.create({
     container: {
       flex: 1,
       paddingHorizontal: 32,
-      paddingTop: 20 + Constants.statusBarHeight, 
+      paddingTop: 20,
     },
   
     title: {

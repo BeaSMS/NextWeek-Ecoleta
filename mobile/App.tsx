@@ -1,6 +1,6 @@
 import React from 'react';
-import {AppLoading} from 'expo';
-import { StatusBar } from 'react-native';
+import {ActivityIndicator, View} from 'react-native';
+import {StatusBar} from 'expo-status-bar';
 import {Ubuntu_700Bold} from '@expo-google-fonts/ubuntu';
 import {Roboto_400Regular, Roboto_500Medium, useFonts} from '@expo-google-fonts/roboto';
 import Routes from './src/routes';
@@ -12,16 +12,16 @@ export default function App() {
   })
 
   if (!fontLoaded) {
-    return <AppLoading />
+    return (
+      <View style={{flex: 1, alignItems: 'center', justifyContent: 'center'}}>
+        <ActivityIndicator />
+      </View>
+    );
   }
 
   return (
     <>
-      <StatusBar
-        barStyle="dark-content" 
-        backgroundColor="transparent" 
-        translucent
-      />
+      <StatusBar style="dark" />
       <Routes/>
     </>
   );

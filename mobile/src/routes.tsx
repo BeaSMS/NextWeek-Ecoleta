@@ -11,9 +11,8 @@ const AppStack = createStackNavigator();
 const Routes = () => {
     return (
         <NavigationContainer>
-            <AppStack.Navigator 
-                headerMode="none"
-                screenOptions={{cardStyle:{
+            <AppStack.Navigator
+                screenOptions={{headerShown: false, cardStyle:{
                     backgroundColor:'#f0f0f5'
                 }}}
             >

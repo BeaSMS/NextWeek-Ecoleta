@@ -1,10 +1,11 @@
 import React, {useState, useEffect} from 'react';
-import {View, Image, StyleSheet, Text, ImageBackground, TextInput,Platform, KeyboardAvoidingView, Picker} from 'react-native';
+import {View, Image, StyleSheet, Text, ImageBackground, Platform, KeyboardAvoidingView} from 'react-native';
+import {Picker} from '@react-native-picker/picker';
 import {RectButton} from 'react-native-gesture-handler';
 import {Feather as Icon} from '@expo/vector-icons';
 import {useNavigation} from '@react-navigation/native';
+import type {StackNavigationProp} from '@react-navigation/stack';
 import axios from 'axios';
-import RNPickerSelect from 'react-native-picker-select';
 interface IBGEUFResponse {
     sigla: string;
 }
@@ -13,8 +14,14 @@ interface IBGECityResponse {
     nome: string;
 }
 
+type RootStackParamList = {
+    Home: undefined;
+    Points: {selectedUf: string; selectedCity: string};
+    Detail: {point_id: number};
+};
+
 const Home = () => {
-    const navigation = useNavigation();
+    const navigation = useNavigation<StackNavigationProp<RootStackParamList, 'Home'>>();
     const [ufs, setUfs] = useState<string[]>([]);
     const [selectedUf, setSelectedUf] = useState('0');
     const [cities, setCities] = useState<string[]>([]);
@@ -30,9 +37,6 @@ const Home = () => {
 
             setUfs(ufInitials);
 
-            const teste = ufs.map(uf => ({
-                label: uf, value: uf
-            }))
         })
     }, []);
 
